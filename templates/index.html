@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>合同管理系统</title>
+</head>
+<body>
+    <h1>小团体合同列表</h1>
+    
+    <!-- 这是新增合同的按钮 -->
+    <a href="/new">➕ 点击这里新增合同</a >
+    <hr>
+    
+    <ul>
+        {% for c in contracts %}
+            <li>
+                <b>合同编号：</b>{{ c.id }} | 
+                <b>标题：</b>{{ c.title }} | 
+                <b>甲方：</b>{{ c.party_a }} | 
+                <b>状态：</b>{{ c.status }}
+                
+                <!-- 这是修改状态的表单 -->
+                <form action="/update_status/{{ c.id }}" method="POST" style="display:inline;">
+                    <select name="new_status">
+                        <option value="草稿" {% if c.status == '草稿' %}selected{% endif %}>草稿</option>
+                        <option value="审批中" {% if c.status == '审批中' %}selected{% endif %}>审批中</option>
+                        <option value="已签署" {% if c.status == '已签署' %}selected{% endif %}>已签署</option>
+                    </select>
+                    <button type="submit">更新状态</button>
+                </form>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>新增合同</title>
+</head>
+<body>
+    <h2>新增合同</h2>
+    <form action="/new" method="POST">
+        <p>
+            <label>合同标题：</label>
+            <input type="text" name="title" required>
+        </p >
+        <p>
+            <label>甲方名称：</label>
+            <input type="text" name="party_a" required>
+        </p >
+        <p>
+            <label>初始状态：</label>
+            <select name="status">
+                <option value="草稿">草稿</option>
+                <option value="审批中">审批中</option>
+            </select>
+        </p >
+        <button type="submit">保存合同</button>
+    </form>
+    <br>
+    <a href=" ">返回列表</a >
+</body>
+</html>

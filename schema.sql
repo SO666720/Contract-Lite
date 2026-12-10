@@ -1,0 +1,6 @@
+ CREATE TABLE IF NOT EXISTS contracts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    party_a TEXT NOT NULL,
+    status TEXT DEFAULT '草稿'
+);
