@@ -3,34 +3,50 @@
 <head>
     <meta charset="UTF-8">
     <title>合同管理系统</title>
+    <link rel="stylesheet"href="/static/style.css">
 </head>
 <body>
+    <div class="container"
     <h1>小团体合同列表</h1>
+    <div style="margin-bottom: 20px; padding: 15px; background: #eef5fc; border-radius: 8px;">
+    <h3 style="margin-top: 0; color: #2c3e50;">🔍 快速审查真实合同</h3>
+    <form action="/ai_review_text" method="POST">
+        <textarea name="contract_text" rows="4" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; margin-bottom: 10px;" placeholder="在这里粘贴你要审查的合同条款（比如：乙方退租时，押金一律不退……）"></textarea>
+        <button type="submit" class="btn" style="border: none; cursor: pointer;">🤖 立即让 AI 审查这段文字</button>
+    </form>
+</div>
     
     <!-- 这是新增合同的按钮 -->
-    <a href="/new">➕ 点击这里新增合同</a >
+    <a href="/new" class="btn">➕ 点击这里新增合同</a >
     <hr>
     
     <ul>
         {% for c in contracts %}
             <li>
-                <b>合同编号：</b>{{ c.id }} | 
-                <b>标题：</b>{{ c.title }} | 
-                <b>甲方：</b>{{ c.party_a }} | 
-                <b>状态：</b>{{ c.status }}
-                
-                <!-- 这是修改状态的表单 -->
-                <form action="/update_status/{{ c.id }}" method="POST" style="display:inline;">
-                    <select name="new_status">
-                        <option value="草稿" {% if c.status == '草稿' %}selected{% endif %}>草稿</option>
-                        <option value="审批中" {% if c.status == '审批中' %}selected{% endif %}>审批中</option>
-                        <option value="已签署" {% if c.status == '已签署' %}selected{% endif %}>已签署</option>
-                    </select>
-                    <button type="submit">更新状态</button>
-                </form>
-                <a href="/ai_check/{{ c.id }}" style="margin-left: 10px; color: red; font-weight: bold;">🤖 AI 审查此合同</a >
+                                    <div>
+                        <b>合同编号：</b>{{ c.id }} | 
+                        <b>标题：</b>{{ c.title }} | 
+                        <b>甲方：</b>{{ c.party_a }} | 
+                        <b>状态：</b>{{ c.status }}
+                    </div>
+                    
+                    <div>
+                        <!-- 更新状态表单 -->
+                        <form action="/update_status/{{ c.id }}" method="POST" style="display:inline;">
+                            <select name="new_status">
+                                <option value="草稿" {% if c.status == '草稿' %}selected{% endif %}>草稿</option>
+                                <option value="审批中" {% if c.status == '审批中' %}selected{% endif %}>审批中</option>
+                                <option value="已签署" {% if c.status == '已签署' %}selected{% endif %}>已签署</option>
+                            </select>
+                            <button type="submit">更新</button>
+                        </form>
+                        
+                        <!-- AI 审查按钮 -->
+                        <a href="/ai_check/{{ c.id }}" class="ai-btn">🤖 AI 审查</a >
+                    </div>
             </li>
         {% endfor %}
     </ul>
+</div>
 </body>
 </html>
